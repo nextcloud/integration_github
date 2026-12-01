@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Write connected and disconnected GitHub accounts and changed admin settings to the admin audit log
+
 ### Changed
 
 - Stop loading most of the app's settings on every request

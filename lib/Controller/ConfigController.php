@@ -78,26 +78,21 @@ class ConfigController extends Controller {
 	 */
 	#[NoAdminRequired]
 	public function setConfig(array $values): DataResponse {
+		// the connected account, read before this request changes anything
+		$githubUserName = $this->config->getUserValue($this->userId, Application::APP_ID, 'user_name');
+		$tokenType = $this->config->getUserValue($this->userId, Application::APP_ID, 'token_type');
+
 		// revoke the oauth token if needed
 		if (isset($values['token']) && $values['token'] === '') {
-			$tokenType = $this->config->getUserValue($this->userId, Application::APP_ID, 'token_type');
 			if ($tokenType === 'oauth') {
 				$this->githubAPIService->revokeOauthToken($this->userId);
 			}
-			$this->auditLogger->log(Operation::AccountConnected, 'User disconnected a Gitlab account', [
-				'token_type' => $tokenType,
-			]);
-
 		}
 
 		// save values
 		foreach ($values as $key => $value) {
 			if ($key === 'token') {
 				$this->secretService->setEncryptedUserValue($this->userId, $key, $value);
-				$this->auditLogger->log(Operation::AccountConnected, 'User connected a Gitlab account', [
-					'token_type' => $this->config->getUserValue($this->userId, Application::APP_ID, 'token_type'),
-				]);
-
 			} else {
 				$this->config->setUserValue($this->userId, Application::APP_ID, $key, $value);
 			}
@@ -113,6 +108,10 @@ class ConfigController extends Controller {
 				// store token type if it's valid (so we have a user name)
 				if ($result['user_name'] !== '') {
 					$this->config->setUserValue($this->userId, Application::APP_ID, 'token_type', 'personal');
+					$this->auditLogger->log(Operation::AccountConnected, 'User connected the GitHub account %s with a personal access token', [
+						'github_user' => $result['user_name'],
+						'token_type' => 'personal',
+					]);
 				}
 			} else {
 				// disconnect
@@ -123,6 +122,12 @@ class ConfigController extends Controller {
 				$this->config->deleteUserValue($this->userId, Application::APP_ID, 'token');
 				$this->config->deleteUserValue($this->userId, Application::APP_ID, 'redirect_uri');
 				$result['user_name'] = '';
+				if ($githubUserName !== '') {
+					$this->auditLogger->log(Operation::AccountDisconnected, 'User disconnected the GitHub account %s', [
+						'github_user' => $githubUserName,
+						'token_type' => $tokenType,
+					]);
+				}
 			}
 			// connect or disconnect: invalidate the user-related cache
 			$this->githubIssuePrReferenceProvider->invalidateUserCache($this->userId);
@@ -144,11 +149,12 @@ class ConfigController extends Controller {
 			}
 		}
 		foreach ($values as $key => $value) {
-			$this->appConfig->setAppValueString($key, $value, lazy: self::ADMIN_SWITCHES[$key]);
-			$this->auditLogger->log(Operation::AdminConfigUpdated, 'Admin setting %s was changed to %s', [
-				'config_key' => $key,
-				'config_value' => $value,
-			]);
+			if ($this->appConfig->setAppValueString($key, $value, lazy: self::ADMIN_SWITCHES[$key])) {
+				$this->auditLogger->log(Operation::AdminConfigUpdated, 'GitHub admin setting %s was changed to %s', [
+					'config_key' => $key,
+					'config_value' => $value,
+				]);
+			}
 		}
 		return new DataResponse([]);
 	}
@@ -167,10 +173,14 @@ class ConfigController extends Controller {
 			}
 		}
 		foreach ($values as $key => $value) {
+			// the stored value is encrypted with a random IV, so compare the decrypted one
+			$changed = $this->secretService->getEncryptedAppValue($key) !== $value;
 			$this->secretService->setEncryptedAppValue($key, $value);
-			$this->auditLogger->log(Operation::AdminConfigUpdated, 'Admin setting %s was changed', [
-				'config_key' => $key,
-			]);
+			if ($changed) {
+				$this->auditLogger->log(Operation::AdminConfigUpdated, 'GitHub admin setting %s was changed', [
+					'config_key' => $key,
+				]);
+			}
 			if ($key === 'default_link_token') {
 				$info = $this->githubAPIService->updateLinkTokenUserInfo($value);
 				return new DataResponse($info);
@@ -223,11 +233,12 @@ class ConfigController extends Controller {
 				$this->config->setUserValue($this->userId, Application::APP_ID, 'token_type', 'oauth');
 				$userInfo = $this->storeUserInfo();
 
-				$this->auditLogger->log(Operation::AccountConnected, 'User connected a Github account', [
-					'client' => $clientID,
-					'token_type' => 'oauth',
-				]);
-
+				if ($userInfo['user_name'] !== '') {
+					$this->auditLogger->log(Operation::AccountConnected, 'User connected the GitHub account %s with OAuth', [
+						'github_user' => $userInfo['user_name'],
+						'token_type' => 'oauth',
+					]);
+				}
 
 				$usePopup = $this->appConfig->getAppValueString('use_popup', '0', lazy: true) === '1';
 				if ($usePopup) {

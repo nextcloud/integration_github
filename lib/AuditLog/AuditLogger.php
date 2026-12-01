@@ -27,6 +27,9 @@ class AuditLogger {
 	 * @param array<string, mixed> $parameters named values for the placeholders of $message, in order, optionally followed by more context
 	 */
 	public function log(Operation $operation, string $message, array $parameters = []): void {
+		// the logger replaces {placeholders} in the message and admin_audit formats it again, so values are escaped here (as in AppAPI)
+		$values = array_map(static fn (mixed $value): mixed => is_string($value) ? strtr($value, ['{' => '(', '}' => ')']) : $value, array_values($parameters));
+		$message = str_replace('%', '%%', vsprintf($message, $values));
 		$arguments = [$message, $parameters, false];
 		if (method_exists(CriticalActionPerformedEvent::class, 'getOperation')) {
 			$arguments[] = $operation->value;
