@@ -25,6 +25,18 @@ A link to the "Connected accounts" user settings section will be displayed in th
 
 There also is a "Connected accounts" **admin** settings section if you want to allow your Nextcloud users to use OAuth to authenticate to GitHub.
 
+### Audit log
+
+When the **admin_audit** app is enabled, the app writes these actions to the audit log. On Nextcloud 36 and later, the operation is in the `data.operation` field of the entry.
+
+| Operation | Written when |
+|---|---|
+| `integration_github.account.connected` | A user connected a GitHub account, with OAuth or with a personal access token. |
+| `integration_github.account.disconnected` | A user disconnected their GitHub account. |
+| `integration_github.admin_config.updated` | An admin changed a setting in the "Connected accounts" admin section. The value is written for the switches. For the client ID, the client secret and the default access token, only the name of the setting is written. |
+
+Tokens and secrets are never written to the audit log.
+
 ## 🚧 Development setup
 
 1. Simply clone this repository into the `apps` folder of your Nextcloud development instance.
