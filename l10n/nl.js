@@ -47,6 +47,7 @@ OC.L10N.register(
     "Successfully unsubscribed" : "Abonnement succesvol beëindigd",
     "Failed to edit GitHub notification" : "Kon GitHub-melding niet bewerken",
     "Connect to GitHub" : "Verbinden met GitHub",
+    "Line {line}" : "Regel {line}",
     "Unknown error" : "Onbekende fout",
     "Draft" : "Concept",
     "by {creator}" : "door {creator}",
