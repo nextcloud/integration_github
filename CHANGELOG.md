@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 3.4.0 - 2026-12-09
+
 ### Added
 
 - Write connected and disconnected GitHub accounts and changed admin settings to the admin audit log
@@ -17,6 +19,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Changed
 
 - Stop loading most of the app's settings on every request
+- Only accept the fields of the admin settings form, as strings, on the admin settings endpoints
+- Update dependencies & translations
 
 ### Removed
 
