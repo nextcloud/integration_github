@@ -10,7 +10,7 @@
     <description><![CDATA[GitHub integration provides a dashboard widget displaying your most important notifications
     and a unified search provider for repositories, issues and pull requests. It also provides a link reference provider
     to render links to issues, pull requests and comments in Talk and Text.]]></description>
-    <version>3.3.0</version>
+    <version>3.4.0</version>
     <licence>agpl</licence>
     <author>Julien Veyssier</author>
     <namespace>Github</namespace>
@@ -24,7 +24,7 @@
     <screenshot>https://github.com/nextcloud/integration_github/raw/main/img/screenshot1.jpg</screenshot>
     <dependencies>
         <php min-version="8.2"/>
-        <nextcloud min-version="33" max-version="36"/>
+        <nextcloud min-version="34" max-version="36"/>
     </dependencies>
     <background-jobs>
         <job>OCA\Github\BackgroundJob\CheckGithubNotificationsJob</job>
