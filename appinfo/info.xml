@@ -24,7 +24,7 @@
     <screenshot>https://github.com/nextcloud/integration_github/raw/main/img/screenshot1.jpg</screenshot>
     <dependencies>
         <php min-version="8.2"/>
-        <nextcloud min-version="33" max-version="36"/>
+        <nextcloud min-version="34" max-version="36"/>
     </dependencies>
     <background-jobs>
         <job>OCA\Github\BackgroundJob\CheckGithubNotificationsJob</job>

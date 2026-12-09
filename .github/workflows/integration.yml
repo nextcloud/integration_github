@@ -44,7 +44,7 @@ jobs:
         include:
           - php-versions: '8.2'
             databases: 'sqlite'
-            server-versions: 'stable33'
+            server-versions: 'stable34'
           - php-versions: '8.3'
             databases: 'sqlite'
             server-versions: 'master'

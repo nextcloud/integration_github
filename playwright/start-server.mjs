@@ -23,7 +23,7 @@ async function stop() {
 process.on('SIGTERM', stop)
 process.on('SIGINT', stop)
 
-// BRANCH is the server branch to test against, e.g. master or stable33
+// BRANCH is the server branch to test against, e.g. master or stable34
 const ip = await startNextcloud(process.env.BRANCH ?? 'master', true, { exposePort: 8081 })
 await waitOnNextcloud(ip)
 await configureNextcloud(['integration_github'])

@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Stop loading most of the app's settings on every request
 
+### Removed
+
+- Nextcloud 33 support
+
 ## 3.3.0 - 2026-10-02
 
 ### Added
