@@ -44,6 +44,7 @@ OC.L10N.register(
     "Invalid access token" : "أَمَارَة وصول token غير صحيحة",
     "Failed to save GitHub options" : "فشل حفظ خيارات GitHub",
     "Enable navigation link" : "تمكين رابط التنقُّل",
+    "Disabled by administrator" : "معطّل من قِبل المسؤول",
     "You can manually provide a personal access token or connect via OAuth " : "يمكنك إعطاء أَمَارَة token دخول شخصية أو التوصيل عبر OAuth",
     "GitHub personal access tokens" : "أَمَارَات الدخول الشخصية personal access tokens لـ GitHub",
     "Personal access token" : "أَمَارَة الدخول الشخصية personal access token",
