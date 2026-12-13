@@ -28,6 +28,7 @@ OC.L10N.register(
     "Connected to GitHub!" : "Verbonden met GitHub!",
     "GitHub OAuth error:" : "GitHub OAuth fout:",
     "GitHub options saved" : "GitHub-opties bewaard",
+    "Invalid access token" : "Ongeldig toegangstoken",
     "Failed to save GitHub options" : "Kon GitHub-opties niet opslaan",
     "Enable navigation link" : "Inschakelen navigatielink",
     "Disabled by administrator" : "Uitgeschakeld door beheerder",
