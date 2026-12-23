@@ -509,6 +509,7 @@ class GithubAPIService {
 			}
 			return [
 				'error' => $e->getMessage(),
+				'status' => $e->getResponse()->getStatusCode(),
 				'body' => $parsedResponseBody,
 			];
 		} catch (Exception|Throwable $e) {

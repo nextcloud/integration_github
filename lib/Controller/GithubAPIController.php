@@ -42,7 +42,9 @@ class GithubAPIController extends Controller {
 		}
 		$result = $this->githubAPIService->getNotifications($this->userId, false, $since);
 		if (isset($result['error'])) {
-			$response = new DataResponse($result['error'], 401);
+			// on 401 the dashboard widget asks to connect again, which only helps when GitHub refused the request
+			$isRefused = isset($result['status']) && $result['status'] < 500;
+			$response = new DataResponse($result['error'], $isRefused ? Http::STATUS_UNAUTHORIZED : Http::STATUS_BAD_GATEWAY);
 		} else {
 			$response = new DataResponse($result);
 		}

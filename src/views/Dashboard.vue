@@ -124,6 +124,8 @@ export default {
 				return t('integration_github', 'No GitHub account connected')
 			} else if (this.state === 'error') {
 				return t('integration_github', 'Error connecting to GitHub')
+			} else if (this.state === 'failed') {
+				return t('integration_github', 'Failed to get GitHub notifications')
 			} else if (this.state === 'ok') {
 				return t('integration_github', 'No GitHub notifications!')
 			}
@@ -133,7 +135,7 @@ export default {
 		emptyContentIcon() {
 			if (this.state === 'no-token') {
 				return GithubIcon
-			} else if (this.state === 'error') {
+			} else if (this.state === 'error' || this.state === 'failed') {
 				return CloseIcon
 			}
 			return CheckIcon
@@ -200,14 +202,16 @@ export default {
 				this.processNotifications(response.data)
 				this.state = 'ok'
 			}).catch((error) => {
-				clearInterval(this.loop)
 				if (error.response && error.response.status === 400) {
+					this.stopLoop()
 					this.state = 'no-token'
 				} else if (error.response && error.response.status === 401) {
+					this.stopLoop()
 					showError(t('integration_github', 'Failed to get GitHub notifications'))
 					this.state = 'error'
 				} else {
-					// there was an error in notif processing
+					// GitHub or Nextcloud cannot be reached, this can be over by the next request, so keep asking
+					this.state = 'failed'
 					console.error(error)
 				}
 			})

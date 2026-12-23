@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep asking for notifications in the dashboard widget when GitHub or Nextcloud cannot be reached for a moment, instead of asking to connect to GitHub again or loading forever
+
 ## 3.4.0 - 2026-12-09
 
 ### Added
