@@ -2,18 +2,25 @@
 
 namespace OCA\Github\Tests;
 
+use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\ServerException;
+use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Response;
 use OCA\Github\Service\GithubAPIService;
 use OCA\Github\Service\SecretService;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Http\Client\IClient;
 use OCP\Http\Client\IClientService;
 use OCP\Http\Client\IResponse;
+use OCP\Http\Client\LocalServerException;
 use OCP\IConfig;
 use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
 use OCP\IUserManager;
 use OCP\Notification\IManager;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Test\TestCase;
 use Test\Util\User\Dummy;
@@ -105,6 +112,30 @@ class GithubAPIControllerTest extends TestCase {
 
 		$this->assertEquals(200, $result->getStatus());
 		$this->assertEquals($correctResult, $result->getData());
+	}
+
+	/**
+	 * @return array<string, array{\Exception, int}> failure of the request to GitHub, status for the dashboard widget
+	 */
+	public static function provideFailedNotificationRequests(): array {
+		$request = new Request('GET', 'https://api.github.com/notifications');
+		return [
+			'GitHub refuses the token' => [new ClientException('401 Unauthorized', $request, new Response(401)), 401],
+			'GitHub refuses the request' => [new ClientException('403 Forbidden', $request, new Response(403)), 401],
+			'GitHub has an outage' => [new ServerException('503 Service Unavailable', $request, new Response(503)), 502],
+			'no connection' => [new ConnectException('Connection timed out', $request), 502],
+			'no DNS record' => [new LocalServerException('No DNS record found for api.github.com'), 502],
+		];
+	}
+
+	#[DataProvider('provideFailedNotificationRequests')]
+	public function testGetNotificationsOnlyAsksToConnectAgainWhenGithubRefuses(\Exception $exception, int $status): void {
+		$this->iClient->expects($this->once())->method('get')->willThrowException($exception);
+
+		$result = $this->githubApiController->getNotifications();
+
+		$this->assertSame($status, $result->getStatus());
+		$this->assertSame($exception->getMessage(), $result->getData());
 	}
 
 	public function testGetNotificationsWithoutAGithubAccount(): void {

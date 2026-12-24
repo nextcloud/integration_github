@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import type { Page } from '@playwright/test'
+import type { Page, Route } from '@playwright/test'
 
 import { login } from '@nextcloud/e2e-test-server/playwright'
 import { test as base, expect } from '@playwright/test'
@@ -11,8 +11,17 @@ import { test as base, expect } from '@playwright/test'
 // the test container always has this admin user
 const admin = { userId: 'admin', password: 'admin' }
 
-// the dashboard widget learns from this 400 that no GitHub account is connected
-const expectedFailures = ['400 GET /index.php/apps/integration_github/notifications']
+// the dashboard widget learns from this 400 that no GitHub account is connected, and from the 502 that GitHub cannot be reached
+const expectedFailures = [
+	'400 GET /index.php/apps/integration_github/notifications',
+	'502 GET /index.php/apps/integration_github/notifications',
+]
+
+// how a request for notifications fails when it is worth asking again
+const failures: Record<string, (route: Route) => Promise<void>> = {
+	'GitHub cannot be reached': (route) => route.fulfill({ status: 502 }),
+	'Nextcloud cannot be reached': (route) => route.abort(),
+}
 
 // served as the repository owner avatar of mocked notifications
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64')
@@ -132,6 +141,26 @@ test.describe('Dashboard widget', () => {
 		await expect(widget.getByText('No GitHub account connected')).toBeVisible()
 		await expect(widget.getByRole('button', { name: 'Connect to GitHub' })).toBeVisible()
 	})
+
+	for (const [failure, fail] of Object.entries(failures)) {
+		test(`keep asking for notifications while ${failure}`, async ({ page }) => {
+			let isReachable = false
+			await page.route('**/apps/integration_github/notifications**', (route) => isReachable ? route.fulfill({ json: [notification] }) : fail(route))
+			await page.route('**/apps/integration_github/avatar/**', (route) => route.fulfill({ contentType: 'image/png', body: png }))
+			await page.clock.install()
+			await page.goto('apps/dashboard/')
+
+			const widget = page.locator('.panel').filter({ hasText: 'GitHub notifications' })
+			await expect(widget.getByText('Failed to get GitHub notifications')).toBeVisible()
+			await expect(widget.getByRole('button', { name: 'Connect to GitHub' })).toHaveCount(0)
+
+			// the widget asks again every minute
+			isReachable = true
+			await page.clock.runFor(60000)
+			await expect(widget.getByRole('link', { name: /Show the content of the dashboard widget again/ })).toBeVisible()
+			await expect(widget.getByText('Failed to get GitHub notifications')).toHaveCount(0)
+		})
+	}
 
 	test('link to GitHub under a full widget', async ({ page }) => {
 		// with more than it shows, the widget keeps six and links to GitHub for the rest
