@@ -9,6 +9,7 @@ namespace OCA\Github\Dashboard;
 
 use OCA\Github\AppInfo\Application;
 use OCA\Github\Service\GithubAPIService;
+use OCA\Github\Service\SecretService;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\Dashboard\IAPIWidget;
@@ -30,6 +31,7 @@ class GithubWidget implements IAPIWidget, IButtonWidget, IIconWidget, IOptionWid
 		private IURLGenerator $urlGenerator,
 		private IInitialState $initialStateService,
 		private GithubAPIService $githubAPIService,
+		private SecretService $secretService,
 		private ?string $userId,
 	) {
 	}
@@ -82,8 +84,8 @@ class GithubWidget implements IAPIWidget, IButtonWidget, IIconWidget, IOptionWid
 	 * @inheritDoc
 	 */
 	public function load(): void {
-		$clientID = $this->appConfig->getAppValueString('client_id', lazy: true);
-		$clientSecret = $this->appConfig->getAppValueString('client_secret', lazy: true);
+		$clientID = $this->secretService->getEncryptedAppValue('client_id');
+		$clientSecret = $this->secretService->getEncryptedAppValue('client_secret');
 		$oauthPossible = $clientID !== '' && $clientSecret !== '';
 		$usePopup = $this->appConfig->getAppValueString('use_popup', '0', lazy: true);
 

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Keep asking for notifications in the dashboard widget when GitHub or Nextcloud cannot be reached for a moment, instead of asking to connect to GitHub again or loading forever
+- Send the right client ID to GitHub when connecting an account from the dashboard widget
 
 ## 3.4.0 - 2026-12-09
 
