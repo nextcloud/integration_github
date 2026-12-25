@@ -502,6 +502,7 @@ class LazyAppConfigTest extends TestCase {
 			$this->createMock(IURLGenerator::class),
 			$this->createMock(IInitialState::class),
 			$this->createMock(GithubAPIService::class),
+			$this->secretService,
 			'alice',
 		);
 
