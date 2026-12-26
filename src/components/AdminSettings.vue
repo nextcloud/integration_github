@@ -57,7 +57,7 @@
 			</NcTextField>
 			<br>
 			<NcNoteCard type="warning">
-				{{ t('integration_github', 'The default access token will be used for link previews and unified search by users who didn\'t connect to GitHub.') }}
+				{{ t('integration_github', 'The default access token will be used for link previews by users who didn\'t connect to GitHub. This includes links to private repositories that the token can read.') }}
 			</NcNoteCard>
 			<NcTextField
 				v-model="state.default_link_token"
