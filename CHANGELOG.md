@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Do not promise in the admin settings that the default access token is used for the unified search
 - Keep asking for notifications in the dashboard widget when GitHub or Nextcloud cannot be reached for a moment, instead of asking to connect to GitHub again or loading forever
 - Send the right client ID to GitHub when connecting an account from the dashboard widget
+- Do not show "undefined" in the error messages of the settings when there is no connection
 
 ## 3.4.0 - 2026-12-09
 
