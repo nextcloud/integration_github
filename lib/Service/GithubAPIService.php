@@ -62,7 +62,7 @@ class GithubAPIService {
 	 * @throws Exception
 	 */
 	public function getAvatar(string $userId, string $githubUserName): ?array {
-		$userInfo = $this->request($userId, 'users/' . $githubUserName);
+		$userInfo = $this->request($userId, 'users/' . $githubUserName, [], 'GET', true);
 		if (!isset($userInfo['error']) && isset($userInfo['avatar_url'])) {
 			$avatarResponse = $this->client->get($userInfo['avatar_url']);
 			return [
@@ -377,7 +377,7 @@ class GithubAPIService {
 	}
 
 	public function updateLinkTokenUserInfo(string $defaultLinkToken): array {
-		$info = $this->request(null, 'user', [], 'GET', true, 30, $defaultLinkToken);
+		$info = $defaultLinkToken === '' ? [] : $this->request(null, 'user', [], 'GET', true, 30, $defaultLinkToken);
 		if (isset($info['login'], $info['name'])) {
 			$this->appConfig->setAppValueString('user_name', $info['login'], lazy: true);
 			$this->appConfig->setAppValueString('user_displayname', $info['name'], lazy: true);
@@ -450,12 +450,18 @@ class GithubAPIService {
 	 * @param string $endPoint The path to reach in api.github.com
 	 * @param array $params Query parameters (key/val pairs)
 	 * @param string $method HTTP query method
-	 * @param bool $endpointUsesDefaultToken
+	 * @param bool $endpointUsesDefaultToken use the default token of the admin settings when the user has no own token
 	 * @param int $timeout
+	 * @param string $defaultToken use this token instead of a stored one
 	 * @return array decoded request result or error
 	 */
 	public function request(?string $userId, string $endPoint, array $params = [], string $method = 'GET',
 		bool $endpointUsesDefaultToken = false, int $timeout = 30, string $defaultToken = ''): array {
+		// a link can name anything as its repository or file, with ".." it would lead to other data the token can read,
+		// and GitHub reads "..;" as ".." too
+		if (preg_match('~[#?]|/(\.|%2e){2}([^\w.-]|$)~i', $endPoint) === 1) {
+			return ['error' => 'Not Found', 'status' => 404, 'body' => ['message' => 'Not Found']];
+		}
 		try {
 			$url = 'https://api.github.com/' . $endPoint;
 			$options = [
@@ -465,7 +471,7 @@ class GithubAPIService {
 				],
 			];
 
-			$accessToken = $defaultToken === '' ? $this->secretService->getEncryptedUserValue($userId, 'token') : $defaultToken;
+			$accessToken = $defaultToken === '' ? $this->secretService->getAccessToken($userId, $endpointUsesDefaultToken) : $defaultToken;
 			if ($accessToken !== '') {
 				$options['headers']['Authorization'] = 'token ' . $accessToken;
 			}
@@ -499,13 +505,14 @@ class GithubAPIService {
 				return json_decode($body, true) ?: [];
 			}
 		} catch (ClientException|ServerException $e) {
+			// the exceptions are not logged themselves, their trace can contain the token
 			$responseBody = $e->getResponse()->getBody();
 			$parsedResponseBody = json_decode($responseBody, true);
 			if ($e->getResponse()->getStatusCode() === 404) {
 				// Only log inaccessible github links as debug
-				$this->logger->debug('GitHub API client or server error', ['response_body' => $responseBody, 'exception' => $e]);
+				$this->logger->debug('GitHub API client or server error: ' . $e->getMessage(), ['response_body' => $responseBody]);
 			} else {
-				$this->logger->warning('GitHub API client or server error', ['response_body' => $responseBody, 'exception' => $e]);
+				$this->logger->warning('GitHub API client or server error: ' . $e->getMessage(), ['response_body' => $responseBody]);
 			}
 			return [
 				'error' => $e->getMessage(),
@@ -513,7 +520,7 @@ class GithubAPIService {
 				'body' => $parsedResponseBody,
 			];
 		} catch (Exception|Throwable $e) {
-			$this->logger->warning('GitHub API request error', ['exception' => $e]);
+			$this->logger->warning('GitHub API request error: ' . $e->getMessage());
 			return ['error' => $e->getMessage()];
 		}
 	}
@@ -544,7 +551,7 @@ class GithubAPIService {
 				return [];
 			}
 		} catch (Exception $e) {
-			$this->logger->warning('GitHub API revoke token error', ['exception' => $e]);
+			$this->logger->warning('GitHub API revoke token error: ' . $e->getMessage());
 			return ['error' => $e->getMessage()];
 		}
 	}
@@ -595,7 +602,7 @@ class GithubAPIService {
 				return $resultArray;
 			}
 		} catch (Exception|Throwable $e) {
-			$this->logger->warning('GitHub OAuth access token request error', ['exception' => $e]);
+			$this->logger->warning('GitHub OAuth access token request error: ' . $e->getMessage());
 			return ['error' => $e->getMessage()];
 		}
 	}

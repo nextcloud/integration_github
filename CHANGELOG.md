@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Use the default access token of the admin settings for the link previews of users who are not connected to GitHub, since 3.2.0 it was not used for them; if it has expired since then, replace or remove it, or these previews fail
+- Use the default access token for the profile pictures in these link previews too
+- Do not write access tokens to the server log when a request to GitHub fails
 - Keep asking for notifications in the dashboard widget when GitHub or Nextcloud cannot be reached for a moment, instead of asking to connect to GitHub again or loading forever
 - Send the right client ID to GitHub when connecting an account from the dashboard widget
 
