@@ -27,7 +27,6 @@
     "Client ID of your GitHub application" : "Client ID ຂອງແອັບພລິເຄຊັນ GitHub ຂອງທ່ານ",
     "Client secret" : "Client secret",
     "Client secret of your GitHub application" : "Client secret ຂອງແອັບພລິເຄຊັນ GitHub ຂອງທ່ານ",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "ໂທເຄັນການເຂົ້າເຖິງເລີ່ມຕົ້ນຈະຖືກໃຊ້ສຳລັບການສະແດງຕົວຢ່າງລິ້ງ ແລະ ການຄົ້ນຫາແບບລວມສູນໂດຍຜູ້ໃຊ້ທີ່ບໍ່ໄດ້ເຊື່ອມຕໍ່ກັບ GitHub.",
     "Default access token" : "ໂທເຄັນການເຂົ້າເຖິງເລີ່ມຕົ້ນ",
     "personal access token" : "ໂທເຄັນການເຂົ້າເຖິງສ່ວນຕົວ",
     "Use default access token for anonymous users" : "ໃຊ້ໂທເຄັນການເຂົ້າເຖິງເລີ່ມຕົ້ນສຳລັບຜູ້ໃຊ້ທີ່ບໍ່ລະບຸຊື່",

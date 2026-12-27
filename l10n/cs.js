@@ -30,7 +30,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "Identif. klienta vaší GitHub aplikace",
     "Client secret" : "Klientské tajemství",
     "Client secret of your GitHub application" : "Klientské tajemství vaší GitHub aplikace",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Výchozí přístupový token bude použit pro náhledy odkazů a sjednocené vyhledávání uživateli, kteří se nenapojili na GitHub.",
     "Default access token" : "Výchozí přístupový token",
     "personal access token" : "osobní přístupový token",
     "Connected with the default access token as {user}" : "Připojeno s použitím výchozího přístupového tokenu jako {user}",

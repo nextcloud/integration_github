@@ -27,7 +27,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID klienta aplikacji GitHub",
     "Client secret" : "Tajny klucz klienta",
     "Client secret of your GitHub application" : "Tajny klucz klienta aplikacji GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Domyślny token dostępu będzie używany do podglądu linków i ujednoliconego wyszukiwania przez użytkowników, którzy nie połączyli się z usługą GitHub.",
     "Default access token" : "Domyślny token dostępu",
     "personal access token" : "osobisty token dostępu",
     "Use default access token for anonymous users" : "Użyj domyślnego tokena dostępu dla anonimowych użytkowników",

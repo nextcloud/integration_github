@@ -31,7 +31,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID Cliant d'fheidhmchlár GitHub",
     "Client secret" : "Rún an chliaint",
     "Client secret of your GitHub application" : "Rún an chliaint maidir le d'iarratas GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Úsáidfear an comhartha rochtana réamhshocraithe le haghaidh réamhamhairc naisc agus cuardach aontaithe ag úsáideoirí nár nasc le GitHub.",
     "Default access token" : "Comhartha rochtana réamhshocraithe",
     "personal access token" : "comhartha rochtana pearsanta",
     "Connected with the default access token as {user}" : "Ceangailte leis an gcomhartha rochtana réamhshocraithe mar {user}",

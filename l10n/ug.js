@@ -30,7 +30,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "GitHub ئىلتىماسىڭىزنىڭ خېرىدار كىملىكى",
     "Client secret" : "Client secret",
     "Client secret of your GitHub application" : "سىزنىڭ GitHub قوللىنىشچان پروگراممىڭىزنىڭ مەخپىيىتى",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "سۈكۈتتىكى زىيارەت بەلگىسى ئۇلىنىش ئالدىن كۆرۈش ۋە GitHub غا ئۇلانمىغان ئىشلەتكۈچىلەر تەرىپىدىن بىرلىككە كەلگەن ئىزدەش ئۈچۈن ئىشلىتىلىدۇ.",
     "Default access token" : "كۆڭۈلدىكى زىيارەت بەلگىسى",
     "personal access token" : "شەخسىي زىيارەت بەلگىسى",
     "Connected with the default access token as {user}" : "سۈكۈتتىكى كىرىش بەلگىسى بىلەن {user} سۈپىتىدە ئۇلاندى",

@@ -5,7 +5,6 @@ OC.L10N.register(
     "Comment" : "Каментарый",
     "OAuth access token refused" : "Токен доступу OAuth адхілены",
     "Client ID" : "Ідэнтыфікатар кліента",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Прадвызначаны токен доступу будзе выкарыстоўвацца для перадпрагляду спасылак і ўніфікаванага пошуку карыстальнікамі, якія не падключаліся да GitHub.",
     "Default access token" : "Прадвызначаны токен доступу",
     "personal access token" : "асабісты токен доступу",
     "Use default access token for anonymous users" : "Выкарыстоўваць прадвызначаны токен доступу для ананімных карыстальнікаў",

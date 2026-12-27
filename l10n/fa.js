@@ -31,7 +31,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "شناسه مشتری برنامه گیت‌هاب شما",
     "Client secret" : "رمز مشتری",
     "Client secret of your GitHub application" : "رمز مشتری برنامه گیت‌هاب شما",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "توکن دسترسی پیش‌فرض برای پیش‌نمایش پیوندها و جستجوی یکپارچه توسط کاربرانی که به گیت‌هاب متصل نشده‌اند استفاده خواهد شد.",
     "Default access token" : "توکن دسترسی پیش‌فرض",
     "personal access token" : "توکن دسترسی شخصی",
     "Connected with the default access token as {user}" : "متصل با توکن دسترسی پیش‌فرض به عنوان {user}",

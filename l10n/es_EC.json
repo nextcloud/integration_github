@@ -27,7 +27,6 @@
     "Client ID of your GitHub application" : "ID de cliente de tu aplicación GitHub",
     "Client secret" : "Secreto del cliente",
     "Client secret of your GitHub application" : "Secreto del cliente de tu aplicación GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "El token de acceso predeterminado se utilizará para previsualizar enlaces y realizar búsquedas unificadas por parte de usuarios que no se hayan conectado a GitHub.",
     "Default access token" : "Token de acceso predeterminado",
     "personal access token" : "token de acceso personal",
     "Use default access token for anonymous users" : "Usar token de acceso predeterminado para usuarios anónimos",

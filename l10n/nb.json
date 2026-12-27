@@ -27,7 +27,6 @@
     "Client ID of your GitHub application" : "Klient-ID-en til GitHub-applikasjonen din",
     "Client secret" : "Klient-hemmelighet",
     "Client secret of your GitHub application" : "Klient-hemmeligheten til GitHub-applikasjonen din",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Standard tilgangstoken brukes til forhåndsvisning av koblinger og enhetlig søk av brukere som ikke koblet til GitHub.",
     "Default access token" : "Standard tilgangstoken",
     "personal access token" : "personlig tilgangstoken",
     "Use default access token for anonymous users" : "Bruk standard tilgangstoken for anonyme brukere",

@@ -27,7 +27,6 @@
     "Client ID of your GitHub application" : "Ідентифікатор клієнта вашого застосунку GitHub",
     "Client secret" : "Ключ клієнта",
     "Client secret of your GitHub application" : "Секркт клієнта вашого застосунку GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Стандартний токен доступу буде використовуватися для попереднього перегляду посилань та уніфікованого пошуку користувачами, які не підключилися до GitHub.",
     "Default access token" : "Токен доступу за замовчуванням",
     "personal access token" : "персональний токен доступу",
     "Use default access token for anonymous users" : "Використовувати маркер доступу за замовчуванням для анонімних користувачів",

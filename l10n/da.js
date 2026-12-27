@@ -31,7 +31,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "Klient-id for din GitHub-app",
     "Client secret" : "Klienthemmelighed",
     "Client secret of your GitHub application" : "Klienthemmelighed for din GitHub-app",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Standardadgangstokenet bruges til forhåndsvisning af links og samlet søgning for brugere, der ikke har forbundet til GitHub.",
     "Default access token" : "Standardadgangstoken",
     "personal access token" : "personligt adgangstoken",
     "Connected with the default access token as {user}" : "Forbundet med standardadgangstokenet som {user}",

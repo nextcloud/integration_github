@@ -31,7 +31,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID-ul clientului aplicației tale GitHub",
     "Client secret" : "Secret client",
     "Client secret of your GitHub application" : "Secretul de client al aplicației tale GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Tokenul de acces implicit va fi folosit pentru previzualizarea linkurilor și căutarea unificată de utilizatorii care nu s-au conectat la GitHub.",
     "Default access token" : "Token de acces implicit",
     "personal access token" : "token de acces personal",
     "Connected with the default access token as {user}" : "Conectat cu tokenul de acces implicit ca {user}",

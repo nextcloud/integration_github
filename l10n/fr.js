@@ -31,7 +31,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID client de votre application GitHub",
     "Client secret" : "Secret client",
     "Client secret of your GitHub application" : "Secret client de votre application GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Le jeton d'accès par défaut sera utilisé pour la prévisualisation des liens et la recherche unifiée par les utilisateurs non connectés à GitHub.",
     "Default access token" : "Jeton d'accès par défaut",
     "personal access token" : "jeton d'accès personnel",
     "Connected with the default access token as {user}" : "Connecté en tant que {user} avec le jeton d'accès par défaut",

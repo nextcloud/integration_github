@@ -31,7 +31,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID del client de l'aplicació de GitHub",
     "Client secret" : "Secret del client",
     "Client secret of your GitHub application" : "Secret del client de l'aplicació de GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "El testimoni d'accés per defecte s'utilitzarà per a les previsualitzacions d'enllaços i la cerca unificada dels usuaris que no s'hagin connectat a GitHub.",
     "Default access token" : "Testimoni d'accés per defecte",
     "personal access token" : "testimoni d'accés personal",
     "Connected with the default access token as {user}" : "S'ha connectat amb el testimoni d'accés per defecte com a {user}",

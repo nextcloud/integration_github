@@ -29,7 +29,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID klien dari aplikasi GitHub Anda",
     "Client secret" : "Rahasia klien",
     "Client secret of your GitHub application" : "Rahasia layanan dari aplikasi GitHub Anda",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Token akses bawaan akan digunakan untuk penampilan tautan dan pencarian tersatu oleh pengguna yang belum menghubungkan ke GitHub.",
     "Default access token" : "Token akses bawaan",
     "personal access token" : "token akses pribadi",
     "Use default access token for anonymous users" : "Gunakan token akses bawaan untuk pengguna anonim",

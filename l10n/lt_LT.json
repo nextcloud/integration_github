@@ -29,7 +29,6 @@
     "Client ID of your GitHub application" : "Jūsų „GitHub“ programėlės kliento ID",
     "Client secret" : "Kliento paslaptis",
     "Client secret of your GitHub application" : "Jūsų GitHub programėlės kliento paslaptis",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Numatytasis prieigos žymuo bus naudojamas nuorodų peržiūroms ir vieningai paieškai, kurią atliks vartotojai, kurie neprisijungė prie „GitHub“.",
     "Default access token" : "Numatytasis prieigos žymuo",
     "personal access token" : "asmeninis prieigos žymuo",
     "Connected with the default access token as {user}" : "Prijungta naudojant numatytąjį prieigos žymenį kaip {user}",

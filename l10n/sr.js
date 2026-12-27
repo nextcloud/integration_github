@@ -29,7 +29,6 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "Клијент ID ваше GitHub апликације",
     "Client secret" : "Тајна клијента",
     "Client secret of your GitHub application" : "Тајна клијента ID ваше GitHub апликације",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "За прегледе линкова и обједињену претрагу коју врше корисници који се нису повезали на GitHub користиће се подразумевани приступни жетон.",
     "Default access token" : "Подразумевани приступни жетон",
     "personal access token" : "лични приступни жетон",
     "Use default access token for anonymous users" : "Користи подразумевани приступни жетон за анонимне кориснике",

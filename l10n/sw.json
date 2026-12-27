@@ -27,7 +27,6 @@
     "Client ID of your GitHub application" : "Kitambulisho cha Mteja cha programu yako ya GitHub",
     "Client secret" : "Siri ya mteja",
     "Client secret of your GitHub application" : "Siri ya mteja ya programu yako ya GitHub",
-    "The default access token will be used for link previews and unified search by users who didn't connect to GitHub." : "Tokeni chaguo-msingi ya ufikiaji itatumika kwa onyesho la kukagua viungo na utafutaji uliounganishwa na watumiaji ambao hawakuunganishwa kwenye GitHub.",
     "Default access token" : "Token ya ufikiaji wa chaguo-msingi",
     "personal access token" : "Ishara ya ufikiaji binafsi",
     "Use default access token for anonymous users" : "Tumia token ya ufikiaji chaguo-msingi kwa watumiaji wasiojulikana",
