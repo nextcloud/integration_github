@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Use the default access token for the profile pictures in these link previews too
 - Do not write access tokens to the server log when a request to GitHub fails
 - Do not promise in the admin settings that the default access token is used for the unified search
+- Show the preview of a code link when the path of the file contains the name of the branch again, like `src/main/java` on the branch `main`
 - Keep asking for notifications in the dashboard widget when GitHub or Nextcloud cannot be reached for a moment, instead of asking to connect to GitHub again or loading forever
 - Send the right client ID to GitHub when connecting an account from the dashboard widget
 - Do not show "undefined" in the error messages of the settings when there is no connection
