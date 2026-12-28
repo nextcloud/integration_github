@@ -170,7 +170,8 @@ class GithubCodeReferenceProvider extends ADiscoverableReferenceProvider {
 			$path = trim($parsedUrl['path'], '/');
 			$refAndPath = str_replace($owner . '/' . $repo . '/blob/', '', $path);
 			$ref = $this->findRefFromPath($owner, $repo, $refAndPath);
-			$filePath = str_replace($ref['original_ref'] . '/', '', $refAndPath);
+			// only the first one, the path can contain the name of the branch again: "main/src/main/java"
+			$filePath = preg_replace('~' . preg_quote($ref['original_ref'] . '/', '~') . '~', '', $refAndPath, 1);
 
 			$info = [
 				'owner' => $owner,
