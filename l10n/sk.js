@@ -31,6 +31,7 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "ID klienta vašej aplikácie GitHub",
     "Client secret" : "Tajný kľúč klienta",
     "Client secret of your GitHub application" : "Tajný kľúč klienta vašej aplikácie GitHub",
+    "The default access token will be used for link previews by users who didn't connect to GitHub. This includes links to private repositories that the token can read." : "Predvolený prístupový token sa použije na náhľady odkazov používateľov, ktorí sa nepripojili k službe GitHub. Patria sem aj odkazy na súkromné repozitáre, ku ktorým má token prístup.",
     "Default access token" : "Predvolený prístupový token",
     "personal access token" : "osobný prístupový token",
     "Connected with the default access token as {user}" : "Pripojené s predvoleným prístupovým tokenom ako {user}",

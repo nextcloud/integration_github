@@ -31,6 +31,7 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "Client-ID von Ihrer GitHub-Anwendung",
     "Client secret" : "Geheime Zeichenkette des Clients",
     "Client secret of your GitHub application" : "Geheime Zeichenkette des Clients der GitHub-Anwendung",
+    "The default access token will be used for link previews by users who didn't connect to GitHub. This includes links to private repositories that the token can read." : "Das Standard-Zugriffstoken wird für Link-Vorschauen bei Nutzern verwendet, die keine Verbindung zu GitHub hergestellt haben. Dies schließt Links zu privaten Repositories ein, auf die das Token zugreifen kann.",
     "Default access token" : "Standard-Zugriffstoken",
     "personal access token" : "Persönliches Zugriffstoken",
     "Connected with the default access token as {user}" : "Mit dem Standardzugriffstoken als {user} verbunden",

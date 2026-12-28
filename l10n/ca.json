@@ -29,6 +29,7 @@
     "Client ID of your GitHub application" : "ID del client de l'aplicació de GitHub",
     "Client secret" : "Secret del client",
     "Client secret of your GitHub application" : "Secret del client de l'aplicació de GitHub",
+    "The default access token will be used for link previews by users who didn't connect to GitHub. This includes links to private repositories that the token can read." : "El testimoni d'accés per defecte s'utilitzarà per a les previsualitzacions d'enllaços dels usuaris que no s'hagin connectat a GitHub. Això inclou els enllaços a dipòsits privats que el testimoni pugui llegir.",
     "Default access token" : "Testimoni d'accés per defecte",
     "personal access token" : "testimoni d'accés personal",
     "Connected with the default access token as {user}" : "S'ha connectat amb el testimoni d'accés per defecte com a {user}",
