@@ -107,6 +107,15 @@ test.describe('Admin settings', () => {
 	test('save the link preview setting', async ({ page }) => {
 		await expectSwitchToBeSaved(page, 'Enable GitHub link previews', '/apps/integration_github/admin-config')
 	})
+
+	test('say that the link preview setting was not saved without a connection', async ({ page }) => {
+		await page.route('**/apps/integration_github/admin-config', (route) => route.abort())
+		await page.locator('#github_prefs').getByText('Enable GitHub link previews', { exact: true }).click()
+
+		const message = page.locator('.toastify')
+		await expect(message).toContainText('Failed to save GitHub admin options')
+		await expect(message).not.toContainText('undefined')
+	})
 })
 
 test.describe('Personal settings', () => {
@@ -122,6 +131,15 @@ test.describe('Personal settings', () => {
 
 	test('save the link preview setting', async ({ page }) => {
 		await expectSwitchToBeSaved(page, 'Enable GitHub link previews', '/apps/integration_github/config')
+	})
+
+	test('say that the link preview setting was not saved without a connection', async ({ page }) => {
+		await page.route('**/apps/integration_github/config', (route) => route.abort())
+		await page.locator('#github_prefs').getByText('Enable GitHub link previews', { exact: true }).click()
+
+		const message = page.locator('.toastify')
+		await expect(message).toContainText('Failed to save GitHub options')
+		await expect(message).not.toContainText('undefined')
 	})
 })
 
