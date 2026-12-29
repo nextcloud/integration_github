@@ -42,6 +42,8 @@ class GithubAPIServiceTokenTest extends TestCase {
 
 	/** @var list<?string> the Authorization header of each request */
 	private array $sent = [];
+	/** @var list<string> the address of each request */
+	private array $urls = [];
 	/** @var list<array{string, array}> message and context of each log entry */
 	private array $logged = [];
 
@@ -79,6 +81,7 @@ class GithubAPIServiceTokenTest extends TestCase {
 		$client = $this->createMock(IClient::class);
 		$send = function (string $url, array $options = []) use ($response, $answer): IResponse {
 			$this->sent[] = $options['headers']['Authorization'] ?? null;
+			$this->urls[] = $url;
 			return $answer instanceof Exception ? throw $answer : $response;
 		};
 		foreach (['get', 'post', 'delete'] as $method) {
@@ -216,6 +219,12 @@ class GithubAPIServiceTokenTest extends TestCase {
 		}
 
 		$this->assertCount(12, $this->sent);
+	}
+
+	public function testTheCommitOfABranchIsAskedForWithoutAllItsFiles(): void {
+		$this->service([])->getCommitInfo('somebody', 'nextcloud', 'server', 'feat/login');
+
+		$this->assertSame(['https://api.github.com/repos/nextcloud/server/commits/feat/login?per_page=1'], $this->urls);
 	}
 
 	public static function requestsWithASecret(): array {

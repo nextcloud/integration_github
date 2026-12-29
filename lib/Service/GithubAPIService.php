@@ -373,7 +373,11 @@ class GithubAPIService {
 
 	public function getCommitInfo(?string $userId, string $owner, string $repo, string $ref): array {
 		$endpoint = 'repos/' . $owner . '/' . $repo . '/commits/' . $ref;
-		return $this->request($userId, $endpoint, [], 'GET', true, 5);
+		// this limits the changed files in the answer, with all of them it can take longer than the timeout
+		$params = [
+			'per_page' => 1,
+		];
+		return $this->request($userId, $endpoint, $params, 'GET', true, 5);
 	}
 
 	public function updateLinkTokenUserInfo(string $defaultLinkToken): array {

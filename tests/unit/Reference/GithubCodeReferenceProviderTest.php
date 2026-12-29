@@ -33,7 +33,13 @@ class GithubCodeReferenceProviderTest extends TestCase {
 	private function preview(string $link, array $branches, array $files): array {
 		$service = $this->createMock(GithubAPIService::class);
 		$service->method('getCommitInfo')->willReturnCallback(
-			static fn (?string $userId, string $owner, string $repo, string $ref): array => in_array($ref, $branches, true) ? ['sha' => 'abc'] : self::NOT_FOUND
+			static fn (?string $userId, string $owner, string $repo, string $ref): array => match (true) {
+				in_array($ref, $branches, true) => ['sha' => 'abc', 'commit' => ['message' => 'a change'], 'files' => ['a file']],
+				// GitHub answers with the status of the branch and with its comments
+				in_array($ref, array_map(static fn (string $branch): string => $branch . '/status', $branches), true) => ['state' => 'pending', 'sha' => 'abc'],
+				in_array($ref, array_map(static fn (string $branch): string => $branch . '/comments', $branches), true) => [],
+				default => self::NOT_FOUND,
+			}
 		);
 		$service->method('getFileContent')->willReturnCallback(
 			static fn (?string $userId, string $owner, string $repo, string $ref, string $filePath): array => in_array($filePath, $files, true)
@@ -64,6 +70,8 @@ class GithubCodeReferenceProviderTest extends TestCase {
 			'name of the branch as the first folder' => ['main', 'main/main/App.java'],
 			'name of the branch at the end of a folder' => ['main', 'docs/domain/index.md'],
 			'branch with a slash' => ['feature/login', 'src/feature/login/form.js'],
+			'branch with a slash and the folder status' => ['feature/login', 'status/index.js'],
+			'branch with a slash and the folder comments' => ['feature/login', 'comments/index.js'],
 			'commit' => ['691cbe485e1323759037b7d9256e4fc1ab2de865', 'src/main.js'],
 		];
 	}
@@ -73,7 +81,8 @@ class GithubCodeReferenceProviderTest extends TestCase {
 		$preview = $this->preview("https://github.com/owner/repo/blob/$branch/$file#L1", [$branch], [$file]);
 
 		$this->assertSame('code', $preview['github_type']);
-		$this->assertSame($branch, $preview['ref']['original_ref']);
+		// nothing else of the commit, it can be big
+		$this->assertSame(['original_ref' => $branch, 'sha' => 'abc'], $preview['ref']);
 		$this->assertSame($file, $preview['filePath']);
 		$this->assertSame(["$branch: $file"], $preview['lines']);
 	}

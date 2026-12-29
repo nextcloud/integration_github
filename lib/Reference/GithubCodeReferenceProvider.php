@@ -223,9 +223,12 @@ class GithubCodeReferenceProvider extends ADiscoverableReferenceProvider {
 
 		foreach ($refCandidates as $refCandidate) {
 			$commitResponse = $this->githubAPIService->getCommitInfo($this->userId, $owner, $repo, $refCandidate);
-			if (!isset($commitResponse['error'])) {
-				$commitResponse['original_ref'] = $refCandidate;
-				return $commitResponse;
+			// for a branch and a folder like "status" GitHub does not answer with a commit
+			if (isset($commitResponse['commit'], $commitResponse['sha'])) {
+				return [
+					'original_ref' => $refCandidate,
+					'sha' => $commitResponse['sha'],
+				];
 			}
 		}
 
