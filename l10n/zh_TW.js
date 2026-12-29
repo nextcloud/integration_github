@@ -31,6 +31,7 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "您 GitHub 應用程式的用戶端 ID",
     "Client secret" : "用戶端密碼",
     "Client secret of your GitHub application" : "您 GitHub 應用程式的用戶端密碼",
+    "The default access token will be used for link previews by users who didn't connect to GitHub. This includes links to private repositories that the token can read." : "未連線至 GitHub 的使用者進行連結預覽時，將會使用預設的存取權杖。這也包括該權杖可讀取的私人儲存庫連結。",
     "Default access token" : "預設存取權杖",
     "personal access token" : "個人存取權杖",
     "Connected with the default access token as {user}" : "已使用預設存取權杖，以 {user} 身份連線",

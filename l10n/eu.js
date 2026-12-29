@@ -31,6 +31,7 @@ OC.L10N.register(
     "Client ID of your GitHub application" : "GitHub aplikazioaren bezero IDa",
     "Client secret" : "Bezeroaren sekretua",
     "Client secret of your GitHub application" : "GitHub aplikazioaren bezero-sekretua",
+    "The default access token will be used for link previews by users who didn't connect to GitHub. This includes links to private repositories that the token can read." : "GitHub-era konektatu ez diren erabiltzaileen esteken aurrebistetarako sarbide-token lehenetsia erabiliko da. Horrek barne hartzen ditu tokenak irakur ditzakeen biltegi pribatuetarako estekak.",
     "Default access token" : "Lehenetsitako sarbide tokena",
     "personal access token" : "sarbide token pertsonala",
     "Connected with the default access token as {user}" : "Sarbide-token lehenetsiarekin konektatuta {user} bezala",
