@@ -32,7 +32,7 @@
     "The default access token will be used for link previews by users who didn't connect to GitHub. This includes links to private repositories that the token can read." : "未連線至 GitHub 的使用者進行連結預覽時，將會使用預設的存取權杖。這也包括該權杖可讀取的私人儲存庫連結。",
     "Default access token" : "預設存取權杖",
     "personal access token" : "個人存取權杖",
-    "Connected with the default access token as {user}" : "已使用預設存取權杖，以 {user} 身份連線",
+    "Connected with the default access token as {user}" : "已使用預設存取權杖，以 {user} 身份連結",
     "Use default access token for anonymous users" : "為匿名使用者使用預設存取權杖",
     "Use default access token for guest users" : "為訪客使用者使用預設存取權杖",
     "Use a pop-up for OAuth authentication" : "對 OAuth 驗證使用彈出式視窗",
